@@ -26,31 +26,31 @@
     $result = json_decode($client['body'], true);
     /**
      * $result = array(
-        'code' => 0, //业务状态码，0为成功，其余为失败状态码
-        'msg' => 'success', //消息，状态码为0为success，否则各类异常错误信息
-        'data' => array(
-            'lists' => array(
-                array(
-                    'lid' => 'xxxx',  //分期订单号
-                    'money_apply' => 'xxxx.xx',  //分期申请金额，单位：元
-                    'ctime' => 'xxxx-xx-xx xx:xx:xx',  //申请时间，YYYY-mm-dd HH:ii:ss
-                    'pay_time' => 'xxxx-xx-xx xx:xx:xx',  //放款时间，YYYY-mm-dd HH:ii:ss ，未放款时为空
-                    'money_school' => 'xxx.xx',  //机构应收金额，单位：元
-                    'idcard_name' => '张三',  //姓名
-                    'phone' => '15101010000',  //分期申请时手机号
-                    'bank_account' => '6224xxxxxxx',    //银行卡号
-                    'class' => '1',  //班级
-                    'remark' => 'xxxxx',  //订单备注信息
-                    'cname' => 'IOS',  //分期课程
-                    'status' => '审核中',  //订单状态
-                ),
-                array(),
-                ……
-            ),
-            'total' => '100',  //总分期订单数量
-        ),
-       );
-    
+     *   'code' => 0, //业务状态码，0为成功，其余为失败状态码
+     *   'msg' => 'success', //消息，状态码为0为success，否则各类异常错误信息
+     *   'data' => array(
+     *       'lists' => array(
+     *           array(
+     *               'lid' => 'xxxx',  //分期订单号
+     *               'money_apply' => 'xxxx.xx',  //分期申请金额，单位：元
+     *               'ctime' => 'xxxx-xx-xx xx:xx:xx',  //申请时间，YYYY-mm-dd HH:ii:ss
+     *               'pay_time' => 'xxxx-xx-xx xx:xx:xx',  //放款时间，YYYY-mm-dd HH:ii:ss ，未放款时为空
+     *               'money_school' => 'xxx.xx',  //机构应收金额，单位：元
+     *               'idcard_name' => '张三',  //姓名
+     *               'phone' => '15101010000',  //分期申请时手机号
+     *               'bank_account' => '6224xxxxxxx',    //银行卡号
+     *               'class' => '1',  //班级
+     *               'remark' => 'xxxxx',  //订单备注信息
+     *               'cname' => 'IOS',  //分期课程
+     *               'status' => '审核中',  //订单状态
+     *           ),
+     *           array(),
+     *           ……
+     *       ),
+     *       'total' => '100',  //总分期订单数量
+     *   ),
+     *  );
+    */
 ```
 ### 2、ORG10002
 >该接口用户机构端获取某一分期订单的还款计划表
