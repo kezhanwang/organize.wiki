@@ -82,26 +82,27 @@
      *       'bill' => array(
      *           array(
      *               'lid' => 'xxxx',  //分期订单号
-     *               'status' => '1',  //分期申请金额，单位：元
-     *               'bill_date' => 'xxxx-xx-xx xx:xx:xx',  //申请时间，YYYY-mm-dd HH:ii:ss
-     *               'installment_plan' => 'xxxx-xx-xx xx:xx:xx',  //放款时间，YYYY-mm-dd HH:ii:ss ，未放款时为空
-     *               'installment' => 'xxx.xx',  //机构应收金额，单位：元
-     *               'principal' => '张三',  //姓名
-     *               'interest' => '15101010000',  //分期申请时手机号
-     *               'overdue_days' => '6224xxxxxxx',    //银行卡号
-     *               'overdue_fees' => '1',  //班级
-     *               'overdue_fine_interest' => 'xxxxx',  //订单备注信息
-     *               'total' => 'IOS',  //分期课程
-     *               'should_repay_date' => '审核中',  //订单状态
-*               'should_repay_date' => '审核中',  //订单状态
-*               'should_repay_date' => '审核中',  //订单状态
-*               'should_repay_date' => '审核中',  //订单状态
-*               'should_repay_date' => '审核中',  //订单状态
-*               'should_repay_date' => '审核中',  //订单状态
-*               'should_repay_date' => '审核中',  //订单状态
-*               'should_repay_date' => '审核中',  //订单状态
-*               'should_repay_date' => '审核中',  //订单状态
-*               'should_repay_date' => '审核中',  //订单状态
+     *               'status' => '1',  //改账期状态
+     *               'bill_date' => '201709',  //账期
+     *               'installment_plan' => '1',  //当前期数
+     *               'installment' => '24',  //总期数
+     *               'principal' => '100.00',  //本期应还本金，单位：元
+     *               'interest' => '10.00',  //本期应还服务费，单位：元
+     *               'overdue_days' => '10',    //本期逾期天数
+     *               'overdue_fees' => '30.00',  //本期应还逾期手续费，单位：元
+     *               'overdue_fine_interest' => '1.00',  //订本期应还逾期罚息，单位：元
+     *               'total' => '1141.00',  //本期应还总额
+     *               'should_repay_date' => '2017-09-15',  //本期应还时间
+     *               'miss_principal' => '100.00',  //本期未还本金，单位：元
+     *               'miss_interest' => '10.00',  //本期未还服务费，单位：元
+     *               'miss_overdue_fees' => '30.00',  //本期未还逾期手续费，单位：元
+     *               'miss_overdue_fine_interest' => '1。00',  //本期未还逾期罚息，单位：元
+     *               'miss_total' => '141.00',  //本期未还总额，单位：元
+     *               'repay_principal' => '0.00',  //本期已还本金，单位：元
+     *               'repay_interest' => '0.00',  //本期已还服务费，单位：元
+     *               'repay_overdue_fees' => '0.00',  //本期已还逾期手续费，单位：元
+     *               'repay_overdue_fine_interest' => '0.00',  //本期已还逾期罚息，单位：元
+     *               'repay_total' => '0.00',  //本期已还总额，单位：元
      *           ),
      *           array(),
      *           ……
