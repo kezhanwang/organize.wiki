@@ -67,19 +67,6 @@ try {
 }
 ```
 
-## Testing
-
-```bash
-# 编辑 tests/bootstrap.php 文件，填入必须的变量值
-# OR 设置相应的环境变量
-
-# 运行全部测试用例
-$ composer tests
-
-# 运行某一具体测试用例
-$ composer tests/Organize/xxTest.php
-```
-
 ## Contributing
 
 Bug reports and pull requests are welcome on GitHub at https://github.com/kezhanwang/organize
