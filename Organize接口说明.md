@@ -119,7 +119,7 @@
     ...
     ...
     $data = array(
-        'api' => 'ORG10001',  //API关键词存在于src/Organize/Config.php 中
+        'api' => 'ORG10003',  //API关键词存在于src/Organize/Config.php 中
         'version' => '1.0.0',  //版本号存在于src/Organize/Config.php 中
         'child_merchant' => 'xxxx',  //机构号，由课栈统一提供
         'idcard' => 'xxxxxxx',  //身份证号码
@@ -151,6 +151,7 @@
      *          "money_school": "6396.24",//机构收款金额
      *          "status": "100",//状态
      *          "status_desp": "学员还款中",//订单状态描述
+     *          "class": "123",//班级名称
      *          "loan_product": "KZTX-12",//金融产品
      *          "ctime": "2018-08-21 21:35:40",//订单创建时间
      *          "cid": "1001234",//课程id
@@ -162,6 +163,73 @@
      *      },
      *      ……
      *    ]
+     *  );
+     */
+```
+### 4、ORG10004
+>该接口用于机构管理员操作机构审核
+请求数据
+```php
+    use Organize\Client as Organize;
+    ...
+    ...
+    $data = array(
+        'api' => 'ORG10004',  //API关键词存在于src/Organize/Config.php 中
+        'version' => '1.0.0',  //版本号存在于src/Organize/Config.php 中
+        'child_merchant' => 'xxxx',  //机构号，由课栈统一提供
+        'lid' => '123456',  //订单id
+        'type' => '2',  //操作：1：审核通过，2：审核拒绝
+        'adviser' => 'xxxxx', //（可选）课程顾问，操作为1时必填
+        'remark' => 'xxxxx',  //（可选）拒绝原因，操作为2时必填
+    );
+    $client = new Organize($merchant, $signature, $data, $rsaPublicFile);
+    ...
+    ...
+```
+返回结果
+```php
+    /**
+     * 返回的$client中$client['body']为json格式
+    */
+    $result = json_decode($client['body'], true);
+    /**
+     * $result = array(
+     *   'code' => 0, //业务状态码，0为成功，其余为失败状态码
+     *   'msg' => 'success', //消息，状态码为0为success，否则各类异常错误信息
+     *   'data' => {},
+     *  );
+     */
+```
+### 5、ORG10005
+>该接口用于机构管理员操作上课确认
+请求数据
+```php
+    use Organize\Client as Organize;
+    ...
+    ...
+    $data = array(
+        'api' => 'ORG10005',  //API关键词存在于src/Organize/Config.php 中
+        'version' => '1.0.0',  //版本号存在于src/Organize/Config.php 中
+        'child_merchant' => 'xxxx',  //机构号，由课栈统一提供
+        'lid' => '123456',  //订单id
+        'type' => '2',  //操作：1：确认上课，2：取消上课
+        'remark' => 'xxxxx',  //（可选）取消原因，操作为2时必填
+    );
+    $client = new Organize($merchant, $signature, $data, $rsaPublicFile);
+    ...
+    ...
+```
+返回结果
+```php
+    /**
+     * 返回的$client中$client['body']为json格式
+    */
+    $result = json_decode($client['body'], true);
+    /**
+     * $result = array(
+     *   'code' => 0, //业务状态码，0为成功，其余为失败状态码
+     *   'msg' => 'success', //消息，状态码为0为success，否则各类异常错误信息
+     *   'data' => {},
      *  );
      */
 ```
