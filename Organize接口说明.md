@@ -111,3 +111,57 @@
      *  );
     */
 ```
+### 3、ORG10003
+>该接口用于机构端根据身份证号查询该学员所有订单的基本信息及当前状态
+请求数据
+```php
+    use Organize\Client as Organize;
+    ...
+    ...
+    $data = array(
+        'api' => 'ORG10001',  //API关键词存在于src/Organize/Config.php 中
+        'version' => '1.0.0',  //版本号存在于src/Organize/Config.php 中
+        'child_merchant' => 'xxxx',  //机构号，由课栈统一提供
+        'idcard' => 'xxxxxxx',  //身份证号码
+    );
+    $client = new Organize($merchant, $signature, $data, $rsaPublicFile);
+    ...
+    ...
+```
+返回结果
+```php
+    /**
+     * 返回的$client中$client['body']为json格式
+    */
+    $result = json_decode($client['body'], true);
+    /**
+     * $result = array(
+     *   'code' => 0, //业务状态码，0为成功，其余为失败状态码
+     *   'msg' => 'success', //消息，状态码为0为success，否则各类异常错误信息
+     *   'data' => [
+     *       {
+     *          "idcard_name": "韩燕",
+     *          "idcard": "450331198810151822",
+     *          "phone": "18775292299",
+     *          "bank_id": "105",
+     *          "bank_account": "6217003380007858258",
+     *          "lid": "151760",
+     *          "money_apply": "6960.00",
+     *          "money_school": "6396.24",
+     *          "status": "100",
+     *          "loan_product": "KZTX-12",
+     *          "ctime": "2017-02-27 21:35:40",
+     *          "cid": "1001667",
+     *          "course_name": "财务会计精英级",
+     *          "sid": "11090",
+     *          "branch_name": "恒企教育（柳州柳北校区）",
+     *          "sbid": "10073",
+     *          "school_name": "上海恒企教育培训有限公司",
+     *          "status_desp": "学员还款中",
+     *          "bank_name": "中国建设银行"
+     *      },
+     *           ……
+     *    ]
+     *  );
+    */
+```
