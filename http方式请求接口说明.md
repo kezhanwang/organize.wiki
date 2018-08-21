@@ -14,7 +14,7 @@ array(
 );
 ```
 * data 依据具体接口（详见[Organize接口说明](https://github.com/kezhanwang/organize/wiki/Organize%E6%8E%A5%E5%8F%A3%E8%AF%B4%E6%98%8E)）所需的参数组装成数组，将该数组转化为json字符串得到str1，然后使用课栈网提供的公钥加密str1得到str2，之后base64转码str2得到str3，替换str3中的“+”为“%2B”得到最终结果。
-* signature 将已经准备好的数组（即包含data，timestamp，merchant项的数组，不含signature）按key升序排序，之后用“|”连接各项的值拼接成字符串str1，str1后拼接“|”和加密签名字符串（课栈网提供）得到str2，之后使用SHA1加密str2得到str3，最后base64转码str3得到最终结果。
+* signature 将已经准备好的数组（即包含data，timestamp，merchant项的数组，不含signature）按key升序排序，之后用“|”连接各项的值拼接成字符串str1，str1后拼接“|”和加密签名字符串（课栈网提供）得到str2，之后使用SHA1加密str2得到最终结果（如果SHA1产生结果为原始2进制串，则需转化为16进制字符串）。
 ### 3、发起请求
 * 方式：post
 * 地址：http://pay.kezhanwang.cn/organize/service
