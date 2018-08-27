@@ -233,3 +233,66 @@
      *  );
      */
 ```
+### 6、ORG10006
+>该接口用于机构端按更新日期获取分期列表 
+请求数据
+```php
+    use Organize\Client as Organize;
+    ...
+    ...
+    $data = array(
+        'api' => 'ORG10006',  //API关键词存在于src/Organize/Config.php 中
+        'version' => '1.0.0',  //版本号存在于src/Organize/Config.php 中
+        'child_merchant' => 'xxxx',  //机构号，由课栈统一提供
+        'date' => '2018-xx-xx',  //日期，默认为当天
+        'page' => '1',  //页码，最小值为1
+        'pageSize' => '10',  //每页数据量，默认值为10，最大值为20
+    );
+    $client = new Organize($merchant, $signature, $data, $rsaPublicFile);
+    ...
+    ...
+```
+返回结果
+```php
+    /**
+     * 返回的$client中$client['body']为json格式
+    */
+    $result = json_decode($client['body'], true);
+    /**
+     * $result = array(
+     *   'code' => 0, //业务状态码，0为成功，其余为失败状态码
+     *   'msg' => 'success', //消息，状态码为0为success，否则各类异常错误信息
+     *   'data' => array(
+     *       'lists' => array(
+     *           array(
+     *              "idcard_name": "张三",//姓名
+     *              "idcard": "xxxxxxxxx",//身份证号码
+     *              "phone": "18612341234",//电话号码
+     *              "bank_id": "105",//银行id
+     *              "bank_name": "中国建设银行"//银行名称
+     *              "bank_account": "6217003380012345678",//银行卡号
+     *              "lid": "123456",//订单id
+     *              "money_apply": "6960.00",//申请金额
+     *              "money_school": "6396.24",//机构收款金额
+     *              "status": "100",//状态
+     *              "status_desp": "学员还款中",//订单状态描述
+     *              "class": "123",//班级名称
+     *              "loan_product": "KZTX-12",//金融产品
+     *              "ctime": "2018-08-21 21:35:40",//订单创建时间
+     *              "cid": "1001234",//课程id
+     *              "course_name": "xxxx精英级",//课程名称
+     *              "sid": "12345",//分支机构id
+     *              "branch_name": "xxxx教育（xxxx校区）",//分支机构名称
+     *              "sbid": "23456",//总校id
+     *              "school_name": "xxxx教育培训有限公司",//总校名称
+     *           ),
+     *           array(),
+     *           ……
+     *       ),
+     *       'page' => '1',  //当前页数
+     *       'pageSize' => '10',  //当前分页大小
+     *       'total' => '100',  //总分期订单数量
+     *   ),
+     *  );
+    */
+```
