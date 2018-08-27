@@ -18,6 +18,7 @@ array(
 ### 3、发起请求
 * 方式：post
 * 地址：（正式环境）http://pay.kezhanwang.cn/organize/service
+
 （测试环境）http://open.pay.kezhanwang.cn/organize/service
 
 将上一步骤所得的数组转化为json字符串，以后发起请求即可。
