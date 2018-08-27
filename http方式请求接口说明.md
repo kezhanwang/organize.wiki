@@ -20,3 +20,5 @@ array(
 * 地址：http://pay.kezhanwang.cn/organize/service
 
 将上一步骤所得的数组转化为json字符串，以后发起请求即可。
+### 4、返回数据
+返回数据为json格式字符串
