@@ -246,7 +246,7 @@
         'child_merchant' => 'xxxx',  //机构号，由课栈统一提供
         'date' => '2018-xx-xx',  //日期，默认为当天
         'page' => '1',  //页码，最小值为1
-        'pageSize' => '10',  //每页数据量，默认值为10，最大值为20
+        'pageSize' => '10',  //每页数据量，默认值为10
     );
     $client = new Organize($merchant, $signature, $data, $rsaPublicFile);
     ...
