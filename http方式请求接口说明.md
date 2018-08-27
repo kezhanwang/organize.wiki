@@ -17,9 +17,8 @@ array(
 * signature 将已经准备好的数组（即包含data，timestamp，merchant项的数组，不含signature）按key升序排序，之后用“|”连接各项的值拼接成字符串str1，str1后拼接“|”和加密签名字符串（课栈网提供）得到str2，之后使用SHA1加密str2得到最终结果（如果SHA1产生结果为原始2进制串，则需转化为16进制字符串）。
 ### 3、发起请求
 * 方式：post
-* 地址：（正式环境）http://pay.kezhanwang.cn/organize/service
-
-（测试环境）http://open.pay.kezhanwang.cn/organize/service
+* 地址：（正式环境）http://pay.kezhanwang.cn/organize/service <br>
+         （测试环境）http://open.pay.kezhanwang.cn/organize/service
 
 将上一步骤所得的数组转化为json字符串，以后发起请求即可。
 ### 4、返回数据
