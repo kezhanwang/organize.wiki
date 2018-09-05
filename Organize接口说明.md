@@ -302,3 +302,38 @@
      *  );
     */
 ```
+### 7、ORG10007
+>该接口用于机构端新加用户 
+请求数据
+```php
+    use Organize\Client as Organize;
+    ...
+    ...
+    $data = array(
+        'api' => 'ORG10007',  //API关键词存在于src/Organize/Config.php 中
+        'version' => '1.0.0',  //版本号存在于src/Organize/Config.php 中
+        'child_merchant' => 'xxxx',  //机构号，由课栈统一提供
+        'phone' => '18812341234',  //手机号码
+        'name' => 'xxx',  //真实姓名
+        'work_type' => '1',  //工作状态,1在职,2学生,3待业
+        'home_address' => 'xxxxxxxxxx',  //家庭住址
+    );
+    $client = new Organize($merchant, $signature, $data, $rsaPublicFile);
+    ...
+    ...
+```
+返回结果
+```php
+    /**
+     * 返回的$client中$client['body']为json格式
+    */
+    $result = json_decode($client['body'], true);
+    /**
+     * $result = array(
+     *   'code' => 0, //业务状态码，0为成功，其余为失败状态码
+     *   'msg' => 'success', //消息，状态码为0为success，否则各类异常错误信息
+     *   'data' => {},
+     *   ....
+     *  );
+    */
+```
