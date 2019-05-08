@@ -313,10 +313,10 @@
         'api' => 'ORG10007',  //API关键词存在于src/Organize/Config.php 中
         'version' => '1.0.0',  //版本号存在于src/Organize/Config.php 中
         'child_merchant' => 'xxxx',  //机构号，由课栈统一提供
-        'phone' => '18812341234',  //手机号码
-        'name' => 'xxx',  //真实姓名
-        'work_type' => '1',  //工作状态,1在职,2学生,3待业
-        'home_address' => 'xxxxxxxxxx',  //家庭住址
+        'phone' => '18812341234',  //手机号码（必填）
+        'name' => 'xxx',  //真实姓名（必填）
+        'work_type' => '1',  //工作状态,1在职,2学生,3待业（可选）
+        'home_address' => 'xxxxxxxxxx',  //家庭住址（可选）
     );
     $client = new Organize($merchant, $signature, $data, $rsaPublicFile);
     ...
